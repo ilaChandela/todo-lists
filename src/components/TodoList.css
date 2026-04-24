@@ -1,0 +1,50 @@
+.todo-list {
+  border: 1px solid #eee;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-radius: 10px;
+  background-color: #fafafa;
+}
+
+.todo-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #eee;
+}
+
+.todo-list-header p {
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin: 0;
+  color: #333;
+  flex: 1;
+  word-break: break-word;
+}
+
+.todo-list-header-buttons button{
+  margin-left: 5px;
+  padding: 5px 10px;
+  border: 1px solid #ddd;
+  background: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.todo-list input[type="text"] {
+  width: 100%;
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: 1px solid #ddd;
+  box-sizing: border-box;
+  outline: none;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.todo-list input[type="text"]:focus {
+  border-color: #646cff;
+}
