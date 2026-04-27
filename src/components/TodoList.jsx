@@ -1,8 +1,8 @@
 import Todo from "./Todo";
-import { useState } from "react";
+import { useState, memo } from "react";
 import "./TodoList.css";
 
-function TodoList({
+const TodoList = memo(({
   todoList,
   handleDeleteTodoList,
   handleEditTodoList,
@@ -10,33 +10,33 @@ function TodoList({
   handleDeleteTodo,
   handleEditTodo,
   toggleTodo,
-}) {
+}) => {
   const [isEditing, setIsEditing] = useState(false);
-  const [newTitle, setNewTitle] = useState(todoList.title); 
+  const [newTitle, setNewTitle] = useState(todoList.title);
 
   const submitTask = (e) => {
     if (e.target.value.trim() !== "") {
-              handleAddTodo(todoList.id, {
-                id: crypto.randomUUID(),
-                text: e.target.value,
-                completed: false,
-              });
-              e.target.value = "";
-            } else {
-              alert("Please enter a task");
-            }
-  }
+      handleAddTodo(todoList.id, {
+        id: crypto.randomUUID(),
+        text: e.target.value,
+        completed: false,
+      });
+      e.target.value = "";
+    } else {
+      alert("Please enter a task");
+    }
+  };
 
   const editTodoList = (e) => {
     if (e.key === "Enter") {
-                if (e.target.value.trim() !== "") {
-                  handleEditTodoList(todoList.id, newTitle);
-                  setIsEditing(false);
-                } else {
-                  setIsEditing(false);
-                }
-              }
-  }
+      if (e.target.value.trim() !== "") {
+        handleEditTodoList(todoList.id, newTitle);
+        setIsEditing(false);
+      } else {
+        setIsEditing(false);
+      }
+    }
+  };
 
   return (
     <div className="todo-list">
@@ -94,6 +94,6 @@ function TodoList({
       </div>
     </div>
   );
-}
+});
 
 export default TodoList;

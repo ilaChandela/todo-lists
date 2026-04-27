@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import TodoList from "./components/TodoList";
 import "./App.css";
 
@@ -27,25 +27,25 @@ function App() {
     }
   };
 
-  const handleAddTodoList = (todoList) => {
-    setTodoLists([...todoLists, todoList]);
-  };
+  const handleAddTodoList = useCallback((todoList) => {
+    setTodoLists((prev) => [...prev, todoList]);
+  }, []);
 
-  const handleDeleteTodoList = (id) => {
+  const handleDeleteTodoList = useCallback((id) => {
     setTodoLists((prevTodoLists) =>
       prevTodoLists.filter((todoList) => todoList.id !== id),
     );
-  };
+  }, []);
 
-  const handleEditTodoList = (id, newTitle) => {
+  const handleEditTodoList = useCallback((id, newTitle) => {
     setTodoLists((prevTodoLists) =>
       prevTodoLists.map((todoList) =>
         todoList.id === id ? { ...todoList, title: newTitle } : todoList,
       ),
     );
-  };
+  }, []);
 
-  const handleAddTodo = (todoListId, todo) => {
+  const handleAddTodo = useCallback((todoListId, todo) => {
     setTodoLists((prevTodoLists) =>
       prevTodoLists.map((todoList) =>
         todoList.id === todoListId
@@ -53,9 +53,9 @@ function App() {
           : todoList,
       ),
     );
-  };
+  }, []);
 
-  const handleDeleteTodo = (todoListId, todoId) => {
+  const handleDeleteTodo = useCallback((todoListId, todoId) => {
     setTodoLists((prevTodoLists) =>
       prevTodoLists.map((todoList) =>
         todoList.id === todoListId
@@ -66,9 +66,9 @@ function App() {
           : todoList,
       ),
     );
-  };
+  }, []);
 
-  const handleEditTodo = (todoListId, todoId, newText) => {
+  const handleEditTodo = useCallback((todoListId, todoId, newText) => {
     setTodoLists((prevTodoLists) =>
       prevTodoLists.map((todoList) =>
         todoList.id === todoListId
@@ -81,9 +81,9 @@ function App() {
           : todoList,
       ),
     );
-  };
+  }, []);
 
-  const toggleTodo = (todoListId, todoId) => {
+  const toggleTodo = useCallback((todoListId, todoId) => {
     setTodoLists((prevTodoLists) =>
       prevTodoLists.map((todoList) =>
         todoList.id === todoListId
@@ -98,7 +98,7 @@ function App() {
           : todoList,
       ),
     );
-  };
+  }, []);
 
   return (
     <div className="app-container">
@@ -110,6 +110,9 @@ function App() {
             type="text"
             ref={inputRef}
             placeholder="Add Todo List"
+            onClick={() => {
+              inputRef.current.focus();
+            }}
             onKeyDown={(e) => {
               if (e.key === "Enter") handleSubmit();
             }}

@@ -1,13 +1,13 @@
-import { useState } from "react";
+import { useState, memo } from "react";
 import "./Todo.css";
 
-export default function Todo({
+const Todo = memo(({
   todo,
   todoListId,
   handleDeleteTodo,
   handleEditTodo,
   toggleTodo,
-}) {
+}) => {
   const [isEditing, setIsEditing] = useState(false);
   const [newText, setNewText] = useState(todo.text);
 
@@ -59,4 +59,6 @@ export default function Todo({
       </div>
     </div>
   );
-}
+});
+
+export default Todo;
