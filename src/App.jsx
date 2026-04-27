@@ -1,9 +1,11 @@
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useReducer, useRef, useEffect, useCallback } from "react";
 import TodoList from "./components/TodoList";
+import { todoReducer, ACTIONS } from "./reducers/todoReducer";
 import "./App.css";
 
 function App() {
-  const [todoLists, setTodoLists] = useState(() => {
+
+  const [todoLists, dispatch] = useReducer(todoReducer, [], () => {
     const storedData = localStorage.getItem("todoLists");
     return storedData ? JSON.parse(storedData) : [];
   });
@@ -28,77 +30,33 @@ function App() {
   };
 
   const handleAddTodoList = useCallback((todoList) => {
-    setTodoLists((prev) => [...prev, todoList]);
+    dispatch({type: ACTIONS.ADD_LIST, payload: todoList});
   }, []);
 
   const handleDeleteTodoList = useCallback((id) => {
-    setTodoLists((prevTodoLists) =>
-      prevTodoLists.filter((todoList) => todoList.id !== id),
-    );
+    dispatch({type: ACTIONS.DELETE_LIST, payload: {id}});
   }, []);
 
   const handleEditTodoList = useCallback((id, newTitle) => {
-    setTodoLists((prevTodoLists) =>
-      prevTodoLists.map((todoList) =>
-        todoList.id === id ? { ...todoList, title: newTitle } : todoList,
-      ),
-    );
+    dispatch({type: ACTIONS.EDIT_LIST, payload: {id, title: newTitle}});
   }, []);
 
   const handleAddTodo = useCallback((todoListId, todo) => {
-    setTodoLists((prevTodoLists) =>
-      prevTodoLists.map((todoList) =>
-        todoList.id === todoListId
-          ? { ...todoList, todos: [...todoList.todos, todo] }
-          : todoList,
-      ),
-    );
+    dispatch({type: ACTIONS.ADD_TODO, payload: {listId: todoListId, todo}});
   }, []);
 
   const handleDeleteTodo = useCallback((todoListId, todoId) => {
-    setTodoLists((prevTodoLists) =>
-      prevTodoLists.map((todoList) =>
-        todoList.id === todoListId
-          ? {
-              ...todoList,
-              todos: todoList.todos.filter((todo) => todo.id !== todoId),
-            }
-          : todoList,
-      ),
-    );
+    dispatch({type: ACTIONS.DELETE_TODO, payload: {listId: todoListId, todoId}});
   }, []);
 
   const handleEditTodo = useCallback((todoListId, todoId, newText) => {
-    setTodoLists((prevTodoLists) =>
-      prevTodoLists.map((todoList) =>
-        todoList.id === todoListId
-          ? {
-              ...todoList,
-              todos: todoList.todos.map((todo) =>
-                todo.id === todoId ? { ...todo, text: newText } : todo,
-              ),
-            }
-          : todoList,
-      ),
-    );
+    dispatch({type: ACTIONS.EDIT_TODO, payload: {listId: todoListId, todoId, text: newText}});
   }, []);
 
   const toggleTodo = useCallback((todoListId, todoId) => {
-    setTodoLists((prevTodoLists) =>
-      prevTodoLists.map((todoList) =>
-        todoList.id === todoListId
-          ? {
-              ...todoList,
-              todos: todoList.todos.map((todo) =>
-                todo.id === todoId
-                  ? { ...todo, completed: !todo.completed }
-                  : todo,
-              ),
-            }
-          : todoList,
-      ),
-    );
+    dispatch({type: ACTIONS.TOGGLE_TODO, payload: {listId: todoListId, todoId}});
   }, []);
+
 
   return (
     <div className="app-container">
